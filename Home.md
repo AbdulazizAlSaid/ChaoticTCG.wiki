@@ -189,14 +189,14 @@ There will be four main components for this application. First will be the accou
 
   <tr>
      <td> 5. </td>
-     <td>Implement Deck Creation Menu</td>
-     <td> -Utilize SFML to interact with cards to have them saved to a deck for future player use </td>
+     <td>Implement Deck Creation UI</td>
+     <td> -Utilize SFML to interact with cards from the database to have them saved to a deck for future player use </td>
     
   </tr>
 
   <tr>
      <td> 6. </td>
-     <td>Create Deck Selection Menu</td>
+     <td>Create Deck Selection UI</td>
      <td>-Implement menu, connecting to the main menu, where saved decks appear for selevtion to then begin the hosting/joining screens</td>
   </tr>
 
