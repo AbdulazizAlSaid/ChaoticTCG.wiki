@@ -146,12 +146,6 @@ There will be four main components for this application. First will be the accou
 
 * <i> Rationale </i>: If the account is not safe then player credentials can be comprimised
 
-<p><b> ID: NFR 3 </b></p> 
-<b> Network connectivity </b> 
-
-* <i> Description </i>: Creating a pipeline/route that connects the players to one another.
-
-* <i> Rationale </i>:  If there is no efficient connection between the two there is no way to play against others
 
 
 <hr> <h2> <strong> 4. Prioritization </strong> </h2> 
