@@ -223,19 +223,12 @@ There will be four main components for this application. First will be the accou
 
 <hr> <h2> <strong> 5. Diagrams </strong> </h2> 
 
-<p><b> </b></p> 
+<p><b> Class Diagram </b></p> 
 
 
-<p><b>  </b></p> 
+<p><b> Use Case Diagram  </b></p> 
 
 
-<p><b>  </b></p> 
-
-
-<p><b>  </b></p> 
-
-
-<p><b> </b></p> 
 
 
 
