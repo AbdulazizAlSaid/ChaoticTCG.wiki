@@ -2,299 +2,220 @@
 <h2> <strong> 1. Introduction </strong> </h2> 
 
 <i> <b> 1.1 Purpose </b> </i>
-<p> 
-This program is a web based application that allows users to track their utilities, bills, and rent. Then distribute them proportionally between multiple users who are staying under the same household. This wiki serves as a collection of information about the development of this web based application including the features and the purpose of the application. The requirements described later in this wiki are used to further develop the application more and rank task priorities during development.  
+<p>   
 
 This program is a C++ application that heavily uses the Simple and Fast Multimedia Library (SFML) to allow users to play [Chaotic TCG](https://en.wikipedia.org/wiki/Chaotic_Trading_Card_Game) on an application.
+</p>
 
 Chaotic is an American animated [science fantasy](https://en.wikipedia.org/wiki/Science_fantasy) television series produced by [4Kids Entertainment](https://en.wikipedia.org/wiki/4Kids_Entertainment). It was animated by Canadian studio [Bardel Entertainment](https://en.wikipedia.org/wiki/Bardel_Entertainment) for season 1 and South Korean studio [Dong Woo Animation](https://en.wikipedia.org/wiki/Dong_Woo_Animation) for season 2 and 3. It is based on the Danish [trading card game of the same name](https://en.wikipedia.org/wiki/Chaotic), with most of the plot based on the original storyline of the Danish trading card game. 
 
 This wiki will serve two purposes:
 * <p> <i>Development & Structure:</i> Documenting the development process and structure of the allplication.<small> </p>
 * <p> <i>Instructions on Use:</i> Listing how to utilize the finished product. (POTENTIALLY)<small> </p>
-
   
+
 <i> <b> 1.2 Scope </b> </i>
 <p>This application will contain all game logic and systems having: Deck Building, Player vs Computer, and eventually Player vs Player implementations with internet conectivity through a player hosting matches to invite another player to.</p>
-  
-
-
-
-
-
 
 
 <i> <b> 1.3 Definitions </b> </i>  
-<p>User - Someone who can create a household by filling out a questionnaire and then adding other users who are using the service to be reminded to pay. </p>
-<p>Household - Users that are in the same group and share bills through our services. </p>
-<p> Profile - House definition of bills, inhabitance, and financial obligations. </p>
-<p> Questionnaire - Profile builder that will automatically generate needed tools for the client and give the user a preset list of bills for their household </p>
+<p> Screen name - The name a user will be displayed as in game </p>
+<p> Player - a user to play the game </p>
+<p> Creature - A card type consisting of Overworlder, Underworlder, Mepedian, Danian, and M'arillion  </p>
+<p> Battle - Where two creatures ajacent to eachother on the field can attack.</p>
+<p> Mugic - Cards that are themed after magic and music, thus mugic </p>
+<p> Equipment - Cards you attach to your creatures to give bonuses or play towards strategies </p>
+<p> Location - Where each battle between creatures can take place every turn</p>
+<p> Attacks - The cards drawn and used for attacking during a battle</p>
+<p> Deck - where the cards used for attacking, mugic, creatures, locations, and equipment will reside.</p>
+<p> Match - The interaction between two players competing using their own decks</p>
 
 <hr> <h2> <strong> 2. Description </strong> </h2>
 
-<i> <b> 2.1 Components </b> </i> 
+<i> <b> Components </b> </i> 
 <p>
-There will be two main components that build Rumii. The client is the software that provides the
-Web service. The next component will be the database, server side, that will be tied to the client that could be accessed through a network. The two components will be communicating to each other by taking in data as well as grabbing and projecting information to the client from the database. This will be done through the clients user interface. The specifications and utilities used will be specified below. 
-</p>
-
-<i> <b> 2.2 The Client </b> </i>  
-<p>
-The client will be a web application that communicates with the database once logged in to retrieve user specific preferences based on the questionnaire they filled when they create an account. These are the number of people live in that household, types of bills (e.g. PG&E, internet, rental, and others), reminder for bill payments. The client can update their info and edit the information on the household. 
-</p>
-
-<i> <b>  2.3 The Database </b> </i>  
-<p>
-The database will be made containing different bills. The database will save the bill configuration for the house or apartment based off of the questionnaire given during account registration. It will also save the home’s profile for inhabitants and be able to work with some API’s to send reminders and request payments. 
+There will be four main components for this application. First will be the account registration and database for those credentials. Second will be the creation of decks following the rules of Chaotic TCG based on the entire list of cards avaialabe. Third will be the ability to utilize these decks in a match against an opponent and implementing the game logic. Fourth will be a type of profile that users can access for screen name, win/loss counts and potentially stat calculation in future implementations.
 </p>
 
 <hr> <h2> <strong> 3. Requirements </strong> </h2>
 
 <b> <i> 3.1 UI Requirements </i> </b>  
-<p> UI Requirements: Login / Create account page, Questionnaire page, Dashboard, User Profile page. </p>
+<p> UI Requirements: Login screen, Home Page/Main Menu, Deck Builder, Deck Selection to join/host, Profile, In-Game Battlefield </p>
  
-<p><b> ID: UIR1 Login </b> 
+<p><b> ID: UIR1 Login screen </b> 
 
-* <p> <i>Description</i>: The user is prompted with a signup page where they can submit login information such as username, email, phone, and passcode and also could login in through Google Login API. This user data will be stored in the database.<small> </p>
+* <p> <i>Description</i>: The user is prompted with a signup/login page where they can submit login information such as screen name, passcode, and potentially email to either register or login.<small> </p>
 
-* <p><i>Rationale</i>: Registers the user to be able to use the service and features within Rumii.</p>
+* <p><i>Rationale</i>: Registers/Login the user to be able to play in the application under their screen name</p>
 
-* <p><i>Dependency</i>: N/A </p>
-![](https://media.discordapp.net/attachments/885674266274693167/900899499466174484/signup.PNG?width=1102&height=676)
-</p>
+* <p><i>Dependency</i>: N/A
 
-<p><b>ID: UIR2 Questionnaire</b>
+<p><b>ID: UIR2 Home Page/Main Menu</b>
 
-* <p><i>Description</i>: Here the user will answer a group of questions to automatically create a profile for the home. The questions range from rental price, number of people in the home, and expected utilities.</p>
+* <p><i>Description</i>: This is the main page that displays the options of "Deck Builder", "Profile", "Choose Deck to Host/Join".</p>
 
-* <p><i>Rationale</i>: This will make the customization of the dashboard quicker and more efficient through not needing to manually input this information.</p>
+* <p><i>Rationale</i>: Users can view and access different menues from this hub </p>
 
-* <p><i>Dependency</i>: UIR1</p>
-![](https://cdn.discordapp.com/attachments/885674266274693167/900899492667195392/Questionnaire.PNG)
-</p>
+* <p><i>Dependancy</i>: UIR1, UIR3, UIR4, UIR5 </p>
 
-<p><b>ID: UIR3 Dashboard/Homepage</b>
 
-* <p><i>Description</i>: This is the main page that displays the bills/expenses, household members, Google Calendar, and transaction log.</p>
+<p><b>ID: UIR3 Deck Builder</b>
 
-* <p><i>Rationale</i>: Users can view and access different functions of this webpage. </p>
+* <p><i>Description</i>: Here the user will be able to craft and save decks to be used in a match.</p>
 
-* <p><i>Dependancy</i>: UIR1,UIR2 </p>
-![](https://cdn.discordapp.com/attachments/885674266274693167/915795673696321556/Screen_Shot_2021-12-01_at_4.14.28_PM.png)
+* <p><i>Rationale</i>: This will allow for players to create and save decks to choose from when hosting a match</p>
+
+* <p><i>Dependency</i>: UIR2 </p></p>
+
+
+<p><b>ID: UIR4 Deck Selection </b>
+
+* <p><i>Description</i>: This screen will display all decks created and allow selection to begin the hosting/joining process.</p>
+
+* <p><i>Rationale</i>: Users can choose decks created and saved, then either host a game under a specific code or join utilizing the code of a player who is hosting </p>
+
+* <p><i>Dependancy</i>: UIR2 </p>
 </p>	
-
 	
-<p><b>ID: UIR4 Profile Page</b>
 
-* <p><i>Description</i>: Given that the user is registered on the website, a user can view their user profile page if they are logged in. It contains their name, questionnaire that the user filled during account registration, and also an option to change / link payment methods with Paypal.</p>
+<p><b>ID: UIR5 Profile Page</b>
 
-* <p><i>Rationale</i>: For the user to view their account and edit the questionnaire. </p>
+* <p><i>Description</i>: View your current profile, change screen name, and view win/loss ratio</p>
 
-* <p><i>Dependency</i>: UIR3</p>
-![ProfilePage](https://cdn.discordapp.com/attachments/885674266274693167/915795634425036810/Screen_Shot_2021-12-01_at_4.26.05_PM.png)
+* <p><i>Rationale</i>: For the user to view their account and edit their screen name. </p>
+
+* <p><i>Dependency</i>: UIR2</p>
 
 </p>
 
-<p><b>ID: UIR5 Set Reminders</b>
+<p><b>ID: UIR6 In-Game Battlefield</b>
 
-* <p><i>Description</i>: This is a page where only household manager has permission to access to set reminder for the household members to make payment.</p>
+* <p><i>Description</i>: Where you play Chaotic TCG against an opponent</p>
 
-* <p><i>Rationale</i>: User that is household manager can use this function to remind their roommates to pay their portion of bills </p>
+* <p><i>Rationale</i>: Where the game logic displays to the user for play </p>
 
-* <p><i>Dependancy</i>: UIR8 </p>
-![](https://cdn.discordapp.com/attachments/885674266274693167/900899495800340540/reminder.PNG)
-</p>	
+* <p><i>Dependency</i>: UIR4</p>
 
-<p><b>ID: UIR6 Bills/Expenses Management</b>
+</p>
 
-* <p><i>Description</i>: This is a page where household manager adjust or edit the bills or expenses of the household .</p>
-
-* <p><i>Rationale</i>: Household manager can adjust the amount or % of household members are paying.  </p>
-
-* <p><i>Dependancy</i>: UIR3 </p>
-![](https://cdn.discordapp.com/attachments/885674266274693167/915805932347359253/Screen_Shot_2021-12-01_at_7.25.22_PM.png)
-</p>	
-
-<p><b>ID: UIR7 Make/Request Payment </b>
-
-* <p><i>Description</i>: This is a page where user make payment or request payment </p>
-
-* <p><i>Rationale</i>: This is a function where user pay or request money to another user </p>
-
-* <p><i>Dependancy</i>: UIR3 </p>
-![](https://cdn.discordapp.com/attachments/885674266274693167/915813334169837588/Screen_Shot_2021-12-01_at_7.55.03_PM.png)
-</p>	
-
-<p><b>ID: UIR8 Household Management </b>
-
-* <p><i>Description</i>: This page is only accessible by household manager to edit or remove household members </p>
-
-* <p><i>Rationale</i>: A page for household manager to view details or remove household members </p>
-
-* <p><i>Dependancy</i>: UIR3 </p>
-![](https://media.discordapp.net/attachments/885674266274693167/900899483544616980/hmanagement.PNG?width=1095&height=676)
-</p>	
 
 <i> <b> 3.2 Functional Requirements </b> </i>
 
 <p><b> ID: FR1 </b></p>
  
-<b> Household Database </b>  
-* <i> Description </i>: The database stores information pertaining to the household from the questionnaire. This data will include household size, type, number of rooms, and utilities that are to be billed for. The database will also include an array holding the user ID's to refer to each Rumii. There will also be a sub-collection for bills to be laid out and include the amount, day that it is due, as well as an array whose index corresponds to the user ID array's.
-* <p><i> Dependencies</i>: Firebase Server, FR5 </p>
-
+<b> Player Database </b>  
+* <i> Description </i>: The database stores information on player authentification and is checked when a user logs in or creates an account, if the screen name is already taken users will get an error
+* <p><i> Dependencies</i>: TBD </p>
 
  <p> <b> ID: FR2 </b> </p> 
-<b> User Database </b>
+<b> Deck Database </b>
 
-* <i> Description </i>: The database stores data pertaining to the user from the signup page or supplied by google login API. This data will include usernames, Gmail, phone, household ID, User ID, and salt/hash data.
+* <i> Description </i>: The database stores data pertaining to decks the user creates and that can be selected from to play with
 
-* <i>Dependencies </i>: Firebase Server. FR5   
-
-
-<p><b> ID: FR3 </b></p>
-<b> User Profile </b> 
-
-* <i> Description </i>: The user profile will give the user access to the database which contains information like their houseID, bills, and payment information. 
-* <i> Dependencies</i>: FR2 
-
-
-<p><b> ID: FR4 </b></p>
-<b> User Sign-up Through Google API </b> 
-
-* <i> Description </i>: Creates a user profile through Google accounts API and will give Rumii access to the users Google Calendar. </small>
-
-* <i> Dependencies </i>: FR9
+* <i>Dependencies </i>: TBD   
 
 
 <p><b> ID: FR5 </b></p>
-<b> Questionnaire </b> 
+<b> Game Logic </b> 
 
-* <i> Description </i> : The questionnaire will be the initial user input that gathers the data
-to place in the database for further functionality, and also give the user a household manager role over the household </small> 
+* <i> Description </i> : Implementation of Chaotic TCG rules and gameplay for the battlefield UI requirement </small> 
 
-* <i> Dependencies </i>: FR9 
-
+* <i> Dependencies </i>: TBD
 
 <p><b> ID: FR6 </b></p>
-<b> Bills </b> 
+<b> Host/Join connectivity </b> 
 
-* <i> Description </i>: Splits each of the bills the household has by user defined percentages for each roommate. </small> 
+* <i> Description </i> : Creating internetworking between two players by having the hosting player open a port for the joining player to connect to their game instance</small> 
 
-* <i> Dependencies</i>: FR1 </small>
+* <i> Dependencies </i>: TBD 
 
-
-<p><b> ID: FR7 </b></p>
-<b> Google Calendar </b> 
-
-* <i> Description </i>: Using the Google Calendar API in order to gain access and create a google calendar with the other roommates in order to sync bill dates  
-
-* <i>Dependencies</i>: FR6, FR4
-
- <p><b> ID: FR8 </b></p>
-<b> PayPal API </b> 
-
-* <i>Description</i>: Payments for bills through the Paypal API and confirming that the roommate has paid this bill to check it off the list for everyone to see. </small> 
-
-* <i>Dependencies</i>: FR6
-
-
-<p><b> ID: FR9 </b></p>
-<b> Sign-up Page  </b> 
-
-* <i> Description </i>: The landing page after hitting the “Sign-up” button. This will request user input for first and last names, email address, and an account password.  
-
-* <i> Dependencies </i>: FR4
 
 <i> <b> 3.3 Non-Functional Requirements </b> </i>
 
 <p><b> ID: NFR1 </b></p> 
-<b> Responsive Web Design </b>
+<b> Screen Settings </b>
 
-* <i> Description </i>: The layout of a web page should be different and compact when the size of windows has increased or decreased. 
+* <i> Description </i>: Having varying set resolutions for the application to display in 
 
-* <i> Rationale </i>: The size of windows would be resized, so responsiveness of the web page should be carefully designed to show all necessary functions and information of the web page regardless of the size of windows. 
+* <i> Rationale </i>: The size of window will have various pre-determined resolution settings  
 
 <p><b> ID: NFR2 </b></p> 
 <b> Account Security </b> 
 
-* <i> Description </i>: Passwords and accounts must be validated through Google API to work efficiently with Rumii.
+* <i> Description </i>: Passwords and accounts must be stored and recalled in a safe, secure manner
 
-* <i> Rationale </i>: If the account is not valid Rummi will not be able to connect to its API as well as create an account.
+* <i> Rationale </i>: If the account is not safe then player credentials can be comprimised
 
 <p><b> ID: NFR 3 </b></p> 
-<b> Network/Database connectivity </b> 
+<b> Network connectivity </b> 
 
-* <i> Description </i>: Creating a pipeline/route that connects the UI to the database.
+* <i> Description </i>: Creating a pipeline/route that connects the players to one another.
 
-* <i> Rationale </i>:  If there is no efficient connection between the two there is no way to store user data as well as be able to process the backend code from the UI.
+* <i> Rationale </i>:  If there is no efficient connection between the two there is no way to play against others
 
 
 <hr> <h2> <strong> 4. Prioritization </strong> </h2> 
 
 <table>
   <tr>
-    <th> Week of </th>
-    <th> Back-End </th>
-    <th> Front-End </th>
+    <th> Order </th>
+    <th> Task </th>
+    <th> How to Perform Task </th>
   </tr>
 
   <tr>
-    <td>9/26</td>
-    <td> -Setup database class with functions for the front-end (Sort different types of expenses)
-<br>-Find a database to use (NoSQL) </td>
-    <td>  Make layout for: <br>-The web page including wireframes and the prototypes of the login page Wireframe <br>-Questionnaire<br>-Home Page<br>
-Then get approval from everyone </td>
+    <td> 1. </td>
+    <td>Create UI elements to allow for user authentication </td>
+    <td> -Learn SFML to create windows and text input bars for typing within window for gather user authentication </td>
   </tr>
 
   <tr>
-     <td>10/3</td>
-     <td>Card Sorting activity (Categorize and Standardize Cards)</td>
-     <td>Card Sorting activity (Categorize and Standardize Cards)</td>
+     <td> 2. </td>
+     <td>Create secure storage for user credentials</td>
+     <td> -Learn different encrypted/protected methods of storing/requesting the user credentials and allow for account creation and login  </td>
   </tr>
 
   <tr>
-     <td>10/10</td>
-     <td> Research on Firebase </td>
-     <td> Start on prototypes </td>
+     <td> 3. </td>
+     <td>Create UI for Main Menu</td>
+     <td> -Learn SFML to create menu buttons that can be clicked and direct the user to new menus </td>
   </tr>
      
-
   <tr>
-     <td>10/17</td>
-     <td>Complete Firebase database model</td>
-     <td>Continue work on prototypes and class diagrams</td>
+     <td> 4. </td>
+     <td>Create Deck database and UI </td>
+     <td> -Utilize SFML to create display for all cards sorted by types </td>
   </tr>
 
   <tr>
-     <td>10/24</td>
-     <td>Create a route that links the database to the frontend </td>
-     <td>Set up login authentication for users to create a profile or login through Google API</td>
+     <td> 5. </td>
+     <td>Implement Deck Creation Menu</td>
+     <td> -Utilize SFML to interact with cards to have them saved to a deck for future player use </td>
     
   </tr>
 
   <tr>
-     <td>10/31</td>
-     <td>-Make a function to process and confirm payments with Paypal API <br>-The user knows whether a transaction/payment is made successfully or not via notification</td>
-     <td>Create a PayPal linking UI and notification if transaction is successful or not</td>
+     <td> 6. </td>
+     <td>Create Deck Selection Menu</td>
+     <td>-Implement menu, connecting to the main menu, where saved decks appear for selevtion to then begin the hosting/joining screens</td>
   </tr>
 
   <tr>
-     <td>11/7</td>
-     <td>-Make a function that allows the users to set if a bill or expense is recurring or one-time only<br>-Also use Google Calendar API to allow users to check the bills and expenses on the date to be paid in a calendar-like format</td>
-     <td></td>
+     <td> 7. </td>
+     <td>Battlefield UI</td>
+     <td>-Implement UI for cards to be seperated by proper card types for gameplay purposes</td>
   </tr>
 
   <tr>
-     <td>11/14</td>
-     <td>Calculator-like system needs to be created to split bills between roommates</td>
-     <td>Bill distribution between users under the same household</td>
+     <td> 8. </td>
+     <td>Gameplay Logic</td>
+     <td>-Implement core game logic to be able to play once UI aspects and objects are properly added</td>
   </tr>
 
   <tr>
-     <td>11/21</td>
-     <td>Google Calendar API needs to send out reminders to users that have outstanding bills</td>
-     <td>Reminder to pay outstanding bills for users</td>
+     <td> 9.</td>
+     <td>Internetworking connectivity</td>
+     <td>-Implement Networking capabilites for the joining/hosting process</td>
   </tr>
 </table>
 
@@ -302,25 +223,20 @@ Then get approval from everyone </td>
 
 <hr> <h2> <strong> 5. Diagrams </strong> </h2> 
 
-<p><b> 5.1 Use Case Diagram </b></p> 
+<p><b> </b></p> 
 
-![](https://cdn.discordapp.com/attachments/827666575489368097/908553020353179648/unknown.png)
 
-<p><b> 5.2 Class Diagram </b></p> 
+<p><b>  </b></p> 
 
-![](https://cdn.discordapp.com/attachments/885674266274693165/915868580816494653/UML_Class_diagram_RUMII_1.jpeg)
 
-<p><b> 5.3 Firebase Database Model </b></p> 
+<p><b>  </b></p> 
 
-![](https://cdn.discordapp.com/attachments/827666575489368097/915755139606925342/unknown.png)
 
-<p><b> 5.4.1 Sequence Diagram - Registration </b></p> 
+<p><b>  </b></p> 
 
-![](https://cdn.discordapp.com/attachments/885674266274693167/908537687819046912/Lab_4_-_Sequence_Diagrams_-_Registration.png)
 
-<p><b> 5.4.2 Sequence Diagram - Questionnaire </b></p> 
+<p><b> </b></p> 
 
-![](https://cdn.discordapp.com/attachments/827666575489368097/915765288019034112/unknown.png)
 
 
 
